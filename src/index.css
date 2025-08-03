@@ -1,112 +1,159 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Global Defaults */
 body {
-    margin: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
-        "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
-        "Helvetica Neue", sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    background-color: #030712;
-    color: #f9fafb;
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 code {
-    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-        monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 
-/* Custom CSS Variables for Dark Theme */
+/* Theme Color System - Light and Dark */
 @layer base {
   :root {
-        --background: 218 27% 4%;
-        --foreground: 210 40% 98%;
-        --card: 218 27% 4%;
-        --card-foreground: 210 40% 98%;
-        --popover: 218 27% 6%;
-        --popover-foreground: 210 40% 98%;
-        --primary: 217 91% 60%;
-        --primary-foreground: 222 84% 5%;
-        --secondary: 217 32% 17%;
-        --secondary-foreground: 210 40% 98%;
-        --muted: 217 32% 17%;
-        --muted-foreground: 215 20% 65%;
-        --accent: 217 32% 17%;
-        --accent-foreground: 210 40% 98%;
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 210 40% 98%;
-        --border: 217 32% 17%;
-        --input: 217 32% 17%;
-        --ring: 217 91% 60%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
-        --radius: 0.75rem;
-        
-        /* Custom font families */
-        --font-space-grotesk: 'Space Grotesk', sans-serif;
-        --font-inter: 'Inter', sans-serif;
-    }
+    /* Light Mode */
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 24 74% 58%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 24 74% 58%;
+    --radius: 0.75rem;
+
+    /* Custom */
+    --surface: 240 4.8% 95.9%;
+    --surface-elevated: 0 0% 100%;
+    --text-primary: 240 10% 3.9%;
+    --text-secondary: 240 3.8% 46.1%;
+    --text-muted: 240 3.8% 60%;
+    --orange-primary: 24 74% 58%;
+    --orange-secondary: 20 90% 48%;
+    --font-space-grotesk: 'Space Grotesk', sans-serif;
+    --font-inter: 'Inter', sans-serif;
+  }
+
+  .dark {
+    /* Dark Mode */
+    --background: 218 27% 4%;
+    --foreground: 210 40% 98%;
+    --card: 218 27% 4%;
+    --card-foreground: 210 40% 98%;
+    --popover: 218 27% 6%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 84% 5%;
+    --secondary: 217 32% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 32% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 32% 17%;
+    --input: 217 32% 17%;
+    --ring: 217 91% 60%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+
+    --surface: 240 3.7% 15.9%;
+    --surface-elevated: 240 5.9% 10%;
+    --text-primary: 0 0% 98%;
+    --text-secondary: 240 5% 64.9%;
+    --text-muted: 240 5% 50%;
+    --orange-primary: 24 74% 58%;
+    --orange-secondary: 20 90% 55%;
+  }
 }
 
+/* Base Styling */
 @layer base {
   * {
     @apply border-border;
-    }
+  }
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-inter);
-    }
+  }
 }
 
-/* Font utility classes */
+/* Font Utilities */
 @layer utilities {
   .font-space-grotesk {
     font-family: var(--font-space-grotesk);
   }
-  
+
   .font-inter {
     font-family: var(--font-inter);
   }
+
+  /* Color Utilities */
+  .bg-surface {
+    background-color: hsl(var(--surface));
+  }
+
+  .bg-surface-elevated {
+    background-color: hsl(var(--surface-elevated));
+  }
+
+  .text-primary {
+    color: hsl(var(--text-primary));
+  }
+
+  .text-secondary {
+    color: hsl(var(--text-secondary));
+  }
+
+  .text-muted {
+    color: hsl(var(--text-muted));
+  }
+
+  .text-orange-primary {
+    color: hsl(var(--orange-primary));
+  }
+
+  .text-orange-secondary {
+    color: hsl(var(--orange-secondary));
+  }
+
+  .bg-orange-primary {
+    background-color: hsl(var(--orange-primary));
+  }
+
+  .bg-orange-secondary {
+    background-color: hsl(var(--orange-secondary));
+  }
+
+  .border-orange-primary {
+    border-color: hsl(var(--orange-primary));
+  }
 }
 
-/* Custom scrollbar for dark theme */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-gray-900;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-gray-700 rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-gray-600;
-}
-
-/* Selection colors for dark theme */
-::selection {
-  @apply bg-blue-600/30 text-white;
-}
-
-::-moz-selection {
-  @apply bg-blue-600/30 text-white;
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Custom animations */
+/* Animations */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -138,7 +185,52 @@ html {
   animation: float 6s ease-in-out infinite;
 }
 
-/* Focus states */
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary;
+}
+
+/* Selection Highlight */
+::selection {
+  background-color: hsl(var(--orange-primary) / 0.3);
+  color: hsl(var(--text-primary));
+}
+
+::-moz-selection {
+  background-color: hsl(var(--orange-primary) / 0.3);
+  color: hsl(var(--text-primary));
+}
+
+/* Glassmorphism Utility */
+.glass {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+/* Clip utility */
+.clip-triangle {
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus rings */
 button:focus,
 input:focus,
 textarea:focus,
@@ -147,9 +239,7 @@ select:focus {
   @apply ring-2 ring-blue-500 ring-offset-2 ring-offset-gray-900;
 }
 
-/* Glassmorphism utility */
-.glass {
-  background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(148, 163, 184, 0.1);
+/* Transition All */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }

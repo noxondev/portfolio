@@ -34,7 +34,7 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
-      {/* Animated Background Blobs */}
+      {/* Enhanced Animated Background Blobs */}
       <div className="absolute inset-0 overflow-hidden">
         <div 
           ref={blobRef}
@@ -43,9 +43,9 @@ const Hero = () => {
           <svg viewBox="0 0 200 200" className="w-full h-full">
             <defs>
               <linearGradient id="blob-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#4f46e5" />
-                <stop offset="50%" stopColor="#7c3aed" />
-                <stop offset="100%" stopColor="#ec4899" />
+                <stop offset="0%" stopColor="hsl(var(--orange-primary))" />
+                <stop offset="50%" stopColor="hsl(var(--orange-secondary))" />
+                <stop offset="100%" stopColor="hsl(var(--primary))" />
               </linearGradient>
             </defs>
             <path
@@ -60,9 +60,9 @@ const Hero = () => {
           <svg viewBox="0 0 200 200" className="w-full h-full">
             <defs>
               <linearGradient id="blob-gradient-2" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#06b6d4" />
-                <stop offset="50%" stopColor="#3b82f6" />
-                <stop offset="100%" stopColor="#8b5cf6" />
+                <stop offset="0%" stopColor="hsl(var(--primary))" />
+                <stop offset="50%" stopColor="hsl(var(--orange-primary))" />
+                <stop offset="100%" stopColor="hsl(var(--orange-secondary))" />
               </linearGradient>
             </defs>
             <path
@@ -78,34 +78,40 @@ const Hero = () => {
         <div className="space-y-8 animate-fadeInUp">
           <div className="space-y-4">
             <h1 className="font-space-grotesk text-6xl md:text-8xl font-bold tracking-tight">
-              <span className="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
+<span className="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
+
+
+
                 Noxon
               </span>
+
             </h1>
-            <div className="w-24 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto"></div>
+            <div className="w-24 h-0.5 bg-gradient-to-r from-orange-500 to-blue-500 mx-auto"></div>
           </div>
           
-          <p className="font-inter text-xl md:text-2xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
+          <p className="font-inter text-xl md:text-2xl text-secondary leading-relaxed max-w-3xl mx-auto">
             Full-Stack Developer & Creative Technologist
           </p>
           
-          <p className="font-inter text-lg text-gray-400 leading-relaxed max-w-2xl mx-auto">
-             Building intelligent, scalable web solutions with React, Next.js, and modern frameworks.
-Passionate about AI integration, creative UI design, and performance-driven development.
+          <p className="font-inter text-lg text-muted leading-relaxed max-w-2xl mx-auto">
+            Crafting seamless digital experiences with React, Next.js, and modern web technologies. 
+            Specializing in automation, DevOps, and imaginative user interfaces.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8">
             <button 
               onClick={scrollToProjects}
-              className="group relative px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg font-inter font-semibold transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/25"
+              className="group relative px-8 py-4 bg-gradient-to-r from-orange-600 to-blue-600 rounded-lg font-inter font-semibold text-primary-foreground transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-orange-primary/25"
+              data-cursor="View my projects"
             >
               View My Work
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-700 to-purple-700 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-700 to-orange-700 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
             </button>
             
             <a 
               href="#contact"
-              className="px-8 py-4 border border-gray-600 rounded-lg font-inter font-semibold hover:border-white hover:bg-white/5 transition-all duration-300"
+              className="px-8 py-4 border border-border text-secondary rounded-lg font-inter font-semibold hover:border-orange-primary hover:text-orange-primary hover:bg-surface transition-all duration-300"
+              data-cursor="Get in touch"
             >
               Get In Touch
             </a>
@@ -115,7 +121,7 @@ Passionate about AI integration, creative UI design, and performance-driven deve
 
       {/* Scroll Indicator */}
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <ChevronDown className="w-6 h-6 text-gray-400" />
+        <ChevronDown className="w-6 h-6 text-muted" />
       </div>
     </section>
   );

@@ -1,12 +1,14 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ExternalLink, Github, Code2, Database, Container } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { mockProjects } from '../data/mock';
+import ProjectModal from './ProjectModal';
 
 const Projects = () => {
-  const [filter, setFilter] = useState('all');
   const [showAll, setShowAll] = useState(false);
-  const containerRef = useRef(null);
-  const [gridHeight, setGridHeight] = useState('0px');
+  const [filter, setFilter] = useState('all');
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const filterOptions = [
     { id: 'all', label: 'All Projects' },
@@ -16,30 +18,36 @@ const Projects = () => {
     { id: 'utility', label: 'Utility' },
     { id: 'fun', label: 'Fun' },
   ];
+  const filteredProjects =
+    filter === 'all'
+      ? mockProjects
+      : mockProjects.filter((project) => project.category === filter);
 
-  const filteredProjects = filter === 'all'
-    ? mockProjects
-    : mockProjects.filter(project => project.category === filter);
-
-  useEffect(() => {
-    if (containerRef.current) {
-      setGridHeight(showAll ? `${containerRef.current.scrollHeight}px` : '510px');
-    }
-  }, [showAll, filteredProjects]);
+  const visibleProjects = showAll ? filteredProjects : filteredProjects.slice(0, 3);
 
   const getTechIcon = (tech) => {
     const iconMap = {
-      'React': Code2,
+      React: Code2,
       'Next.js': Code2,
       'Vue.js': Code2,
-      'MongoDB': Database,
-      'Docker': Container,
+      MongoDB: Database,
+      Docker: Container,
       'Node.js': Code2,
-      'TailwindCSS': Code2,
-      'n8n': Code2,
-      'Make': Code2
+      TailwindCSS: Code2,
+      n8n: Code2,
+      Make: Code2
     };
     return iconMap[tech] || Code2;
+  };
+
+  const openProjectModal = (project) => {
+    setSelectedProject(project);
+    setIsModalOpen(true);
+  };
+
+  const closeProjectModal = () => {
+    setIsModalOpen(false);
+    setSelectedProject(null);
   };
 
   return (
@@ -47,11 +55,14 @@ const Projects = () => {
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="font-space-grotesk text-4xl md:text-5xl font-bold mb-6">
-            Featured <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Projects</span>
+          <h2 className="font-space-grotesk text-4xl md:text-5xl font-bold mb-6 text-primary">
+            Featured{' '}
+            <span className="bg-gradient-to-r from-[#FF6A00] via-[#FF8C42] to-[#FFA500] bg-clip-text text-transparent">
+              Projects
+            </span>
           </h2>
-          <p className="font-inter text-xl text-gray-400 max-w-2xl mx-auto">
-            Varied creations bridging logic, experiments and curiosity.
+          <p className="font-inter text-xl text-secondary max-w-2xl mx-auto">
+            A showcase of creative solutions and technical implementations
           </p>
         </div>
 
@@ -60,11 +71,14 @@ const Projects = () => {
           {filterOptions.map((option) => (
             <button
               key={option.id}
-              onClick={() => { setFilter(option.id); setShowAll(false); }}
+              onClick={() => {
+                setFilter(option.id);
+                setShowAll(false); // reset to 3 on filter change
+              }}
               className={`px-6 py-3 rounded-full font-inter font-medium transition-all duration-300 ${
                 filter === option.id
-                  ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
-                  : 'bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white'
+                  ? 'bg-gradient-to-r from-orange-500 to-orange-400 text-primary-foreground shadow-lg'
+                  : 'bg-surface text-secondary hover:bg-surface-elevated hover:text-primary'
               }`}
             >
               {option.label}
@@ -72,90 +86,113 @@ const Projects = () => {
           ))}
         </div>
 
-        {/* Animated Grid Container */}
-        <div
-          className="transition-all duration-700 ease-in-out overflow-hidden"
-          style={{ maxHeight: gridHeight }}
-        >
-          <div
-            ref={containerRef}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        {/* Animated Grid */}
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={showAll ? 'expanded' : 'collapsed'}
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.5, ease: 'easeInOut' }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 "
           >
-            {filteredProjects.map((project, index) => (
+            {visibleProjects.map((project, index) => (
               <div
                 key={project.id}
-                className="group relative bg-gray-900/50 backdrop-blur-sm rounded-xl border border-gray-800 overflow-hidden hover:border-gray-600 transition-all duration-500 hover:transform hover:scale-105"
+                onClick={() => openProjectModal(project)}
+                className="group relative bg-surface-elevated backdrop-blur-sm rounded-xl border border-border overflow-hidden hover:border-orange-primary transition-all duration-500 hover:transform hover:scale-105 cursor-pointer shadow-lg hover:shadow-2xl hover:shadow-orange-primary/10"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                {/* Project Image */}
-                <div className="relative h-48 bg-gradient-to-br from-gray-800 to-gray-900 overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-purple-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                {/* Image/Preview */}
+                <div className="relative h-48 bg-gradient-to-br from-surface to-muted overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-br from-orange-primary/20 to-orange-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg flex items-center justify-center">
-                      <Code2 className="w-8 h-8 text-white" />
+                    <div className="w-16 h-16 bg-gradient-to-br from-orange-primary to-orange-secondary rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                      <Code2 className="w-8 h-8 text-primary-foreground" />
                     </div>
+                  </div>
+                  <div className="absolute top-4 right-4">
+                    <span className="px-3 py-1 bg-surface-elevated/90 text-secondary rounded-full text-xs font-inter font-medium capitalize backdrop-blur-sm">
+                      {project.category}
+                    </span>
                   </div>
                 </div>
 
-                {/* Project Content */}
+                {/* Card Body */}
                 <div className="p-6">
                   <div className="mb-4">
-                    <h3 className="font-space-grotesk text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors duration-300">
+                    <h3 className="font-space-grotesk text-xl font-bold mb-2 group-hover:text-orange-primary transition-colors duration-300 text-primary">
                       {project.title}
                     </h3>
-                    <p className="font-inter text-gray-400 text-sm leading-relaxed">
+                    <p className="font-inter text-secondary text-sm leading-relaxed">
                       {project.description}
                     </p>
                   </div>
 
-                  {/* Tech Stack */}
+                  {/* Tech */}
                   <div className="flex flex-wrap gap-2 mb-6">
-                    {project.techStack.map((tech) => {
+                    {project.techStack.slice(0, 4).map((tech) => {
                       const IconComponent = getTechIcon(tech);
                       return (
                         <span
                           key={tech}
-                          className="inline-flex items-center gap-1 px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs font-inter hover:bg-gray-700 transition-colors duration-200"
+                          className="inline-flex items-center gap-1 px-3 py-1 bg-surface text-secondary rounded-full text-xs font-inter hover:bg-orange-primary/10 hover:text-orange-primary transition-colors duration-200"
                         >
                           <IconComponent className="w-3 h-3" />
                           {tech}
                         </span>
                       );
                     })}
+                    {project.techStack.length > 4 && (
+                      <span className="inline-flex items-center px-3 py-1 bg-surface text-muted rounded-full text-xs font-inter">
+                        +{project.techStack.length - 4} more
+                      </span>
+                    )}
                   </div>
 
                   {/* Action Buttons */}
                   <div className="flex gap-3">
-                    <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg font-inter text-sm font-medium hover:bg-blue-700 transition-colors duration-200">
-                      <ExternalLink className="w-4 h-4" />
-                      Demo
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openProjectModal(project);
+                      }}
+                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-orange-primary text-primary-foreground rounded-lg font-inter text-sm font-medium hover:bg-orange-secondary transition-colors duration-200"
+                    >
+                      View Details
                     </button>
-                    <button className="flex items-center gap-2 px-4 py-2 border border-gray-600 text-gray-300 rounded-lg font-inter text-sm font-medium hover:border-gray-500 hover:text-white transition-all duration-200">
+                    <button
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex items-center gap-2 px-4 py-2 border border-border text-secondary rounded-lg font-inter text-sm font-medium hover:border-orange-primary hover:text-orange-primary transition-all duration-200"
+                    >
                       <Github className="w-4 h-4" />
-                      Code
                     </button>
                   </div>
                 </div>
-
-                {/* Hover Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 to-purple-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
               </div>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </AnimatePresence>
 
-        {/* Load More / Collapse */}
+        {/* View All Button */}
         {filteredProjects.length > 3 && (
           <div className="text-center mt-12">
             <button
               onClick={() => setShowAll((s) => !s)}
-              className="px-8 py-4 border border-gray-600 rounded-lg font-inter font-semibold hover:border-white hover:bg-white/5 transition-all duration-300"
+              className="px-8 py-4 border border-border rounded-lg font-inter font-semibold hover:border-orange-primary hover:text-orange-primary hover:bg-surface transition-all duration-300 text-secondary"
             >
               {showAll ? 'Show Less' : 'View All Projects'}
             </button>
           </div>
         )}
       </div>
+
+      {/* Modal */}
+      <ProjectModal
+        project={selectedProject}
+        isOpen={isModalOpen}
+        onClose={closeProjectModal}
+      />
     </section>
   );
 };

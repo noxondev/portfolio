@@ -24,7 +24,6 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
     setTimeout(() => {
       toast({
         title: "Message Sent!",
@@ -40,8 +39,8 @@ const Contact = () => {
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="font-space-grotesk text-4xl md:text-5xl font-bold mb-6">
-            Get In <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">Touch</span>
+          <h2 className="font-space-grotesk text-4xl md:text-5xl font-bold mb-6 text-white">
+            Get In <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Touch</span>
           </h2>
           <p className="font-inter text-xl text-gray-400 max-w-2xl mx-auto">
             Have a project in mind? Let's discuss how we can bring your ideas to life.
@@ -102,12 +101,20 @@ const Contact = () => {
                   href={mockContact.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 px-4 py-3 bg-gray-900/50 border border-gray-800 rounded-lg hover:border-gray-600 transition-all duration-200 group"
+                  className="flex items-center gap-3 px-4 py-3 bg-gray-900/50 border border-gray-800 rounded-lg hover:border-blue-400 hover:bg-gray-800 transition-all duration-200 group"
                 >
-                  <Github className="w-5 h-5 text-gray-400 group-hover:text-white" />
+                  <Github className="w-5 h-5 text-gray-400 group-hover:text-blue-400" />
                   <span className="font-inter text-gray-300 group-hover:text-white">GitHub</span>
                 </a>
-
+                <a
+                  href={mockContact.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 px-4 py-3 bg-gray-900/50 border border-gray-800 rounded-lg hover:border-blue-400 hover:bg-gray-800 transition-all duration-200 group"
+                >
+                  <Linkedin className="w-5 h-5 text-gray-400 group-hover:text-blue-400" />
+                  <span className="font-inter text-gray-300 group-hover:text-white">LinkedIn</span>
+                </a>
               </div>
             </div>
           </div>
@@ -117,9 +124,7 @@ const Contact = () => {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label htmlFor="name" className="font-inter text-sm font-medium text-gray-300">
-                    Name
-                  </label>
+                  <label htmlFor="name" className="font-inter text-sm font-medium text-gray-300">Name</label>
                   <input
                     type="text"
                     id="name"
@@ -132,9 +137,7 @@ const Contact = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="email" className="font-inter text-sm font-medium text-gray-300">
-                    Email
-                  </label>
+                  <label htmlFor="email" className="font-inter text-sm font-medium text-gray-300">Email</label>
                   <input
                     type="email"
                     id="email"
@@ -149,9 +152,7 @@ const Contact = () => {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="subject" className="font-inter text-sm font-medium text-gray-300">
-                  Subject
-                </label>
+                <label htmlFor="subject" className="font-inter text-sm font-medium text-gray-300">Subject</label>
                 <input
                   type="text"
                   id="subject"
@@ -165,9 +166,7 @@ const Contact = () => {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="message" className="font-inter text-sm font-medium text-gray-300">
-                  Message
-                </label>
+                <label htmlFor="message" className="font-inter text-sm font-medium text-gray-300">Message</label>
                 <textarea
                   id="message"
                   name="message"
